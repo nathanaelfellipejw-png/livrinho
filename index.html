@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Seu Livrinho</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="shortcut icon"
+  href="roxocoracao.png"
+  type="image/x-icon">
+
+</head>
+
+<body>
+
+  <!-- BRILHOS -->
+
+  <div class="sparkles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </div>
+
+  <!-- FUNDO -->
+
+  <div class="background"></div>
+
+  <!-- CAPA -->
+
+  <section class="home" id="home">
+
+    <!-- CORAÇÕES FLUTUANDO -->
+
+    <div class="floating floating-1">❤</div>
+    <div class="floating floating-2">❤</div>
+    <div class="floating floating-3">❤</div>
+
+    <div class="book-cover">
+
+      <div class="book-spine"></div>
+
+      <div class="cover-glow"></div>
+
+      <div class="gold-detail top-left"></div>
+      <div class="gold-detail top-right"></div>
+      <div class="gold-detail bottom-left"></div>
+      <div class="gold-detail bottom-right"></div>
+
+      <!-- BRILHO CENTRAL -->
+
+      <div class="magic-light"></div>
+
+      <div class="cover-content">
+
+        <span class="small-text">
+          Com carinho do seu Nathan
+        </span>
+
+        <div class="heart">
+          ❤
+        </div>
+
+        <h1>
+          Nosso Livro
+        </h1>
+
+        <p>
+          Feito pra você sentir como se eu estivesse pertinho de você..
+        </p>
+
+        <button onclick="openBook()">
+          Abrir Livro
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CAPÍTULOS -->
+
+  <section
+  class="chapters-screen"
+  id="chaptersScreen">
+
+    <div class="chapters-container">
+
+      <div class="chapters-header">
+
+        <span>
+          capítulos de amor
+        </span>
+
+        <h2>
+          Selecione o melhor ✦
+        </h2>
+
+        <p>
+          Pra cada momentinho..pra quando você precisar de uma palavra de amor 
+        </p>
+
+      </div>
+
+      <!-- FRASE -->
+
+      <div class="love-quote">
+
+        Mesmo nos detalhes mais pequenos meu bb..você consegue deixar meu mundo muitooo mais bonitoo!
+
+      </div>
+
+      <!-- ÁREA EXTRA -->
+
+<div class="extra-writing">
+
+  <div class="mini-note">
+
+    <div class="mini-icon">
+      ❤
+    </div>
+
+    <h3>
+      Pra você não se sentir só
+    </h3>
+
+    <p class="mini-text">
+      Mesmo quando eu não estiver aí..quero que essas páginas façam você sentir meu carinho bem pertinho do seu coraçãozinhooo.
+    </p>
+
+    <div class="mini-lines">
+
+      <div></div>
+      <div></div>
+      <div></div>
+
+    </div>
+
+  </div>
+
+  <div class="mini-note">
+
+    <div class="mini-icon">
+      ❤
+    </div>
+
+    <h3>
+      Se sinta amada e muitoo
+    </h3>
+
+    <p class="mini-text">
+      Porque minha bb merece receber amorrr, cuidado, carinho e lembrar todos os dias o quanto é especialzinha pra mim. Teee amooooo demaissssss.
+    </p>
+
+    <div class="mini-lines">
+
+      <div></div>
+      <div></div>
+      <div></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+      <!-- GRID -->
+
+      <div
+      class="chapter-grid"
+      id="chapterGrid"></div>
+
+    </div>
+
+  </section>
+
+  <!-- PÁGINA -->
+
+  <section
+  class="chapter-screen"
+  id="chapterScreen">
+
+    <div class="paper">
+
+      <button
+      class="back-btn"
+      onclick="backChapters()">
+
+        ⟵ voltar
+
+      </button>
+
+      <div
+      class="paper-content"
+      id="paperContent"></div>
+
+    </div>
+
+  </section>
+
+  <script>
+
+  const chapters = [
+
+    "Quando sentir saudade",
+    "Quando estiver doentinha",
+    "Quando tiver um dia ruim",
+    "Quando estiver chorando",
+    "Quando pensar no nosso futuro",
+    "Quando sentir carência",
+    "Quando ninguém conseguir te entender",
+    "Quando não conseguir dormir",
+    "Quando quiser se sentir protegida",
+    "Quando sentir ciúmes",
+    "Quando quiser uns sorrizinhos bobos",
+    "Quando estiver estressada",
+    "Quando eu te magoar..",
+    "Quando estiver duvidando da sua beleza",
+    "Quando sentir frio"
+
+  ];
+
+  /* TEXTOS */
+
+  const chapterTexts = [
+
+`Meu amorrr, se você abriu essa página agora..então a saudade deve ter apertado bastante aí dentro do seu coraçãozinho né meu bb?
+
+E sinceramente? Eu queria muito poder estar aí com você nesse momento. Queria poder te abraçar forte, fazer carinho no seu cabelinho e deixar você quietinha comigo até essa sensação ruim passar devagarinho.
+
+Porque eu sei como a saudade dói às vezes..Ela aparece do nada né? Em músicas, em pensamentos, em horários específicos do nosso dia, em pequenos detalhes :(.. E quando a gente percebe..o coração já tá apertadinho querendo a pessoa que mais amamos por perto.
+
+Mas meu bem..por favor, nunca pensa que você tá sozinha nisso. Porque eu também penso em você muito mais do que talvez consiga imaginar.
+
+Às vezes eu paro no meio do dia e começo a lembrar desse seu jeitinho, tão fofaaaaa. Das suas mensagens, das coisas bobinhas que você fala, da forma como você consegue deixar qualquer momento nosso mais especial sem nem perceber. E aí bate aquela vontade enorme de ter você pertinho..
+
+Você virou uma presença tão importante pra mim que até os dias comuns ficaram diferentes depois de você.
+
+Minha princesa, eu sei que existem momentos em que tudo que você mais queria era um abraço meu. E acredite..eu também queria poder estar aí nesses momentos. Queria poder segurar sua mão, beijar sua testa e falar baixinho que tá tudo bem minha flor.
+
+Mas enquanto isso não é possível, eu quero que essas palavras virem um pedacinho meu aí com você.
+
+Então quando a saudade apertar, lê isso lembrando que existe alguém aqui pensando em você com muito carinho. Alguém que se preocupa com você, que sente falta de você e que guarda cada detalhezinho seu com muito amorrrr dentro do coraçãooo.
+
+E mesmo longe minha pernambucaninha hihi..você continua sendo minha menina e pessoa mais favorita da minha vida!!
+
+Minha garotinha de 14 aninhos hihihi..você conseguiu ocupar um espacinho tão grande dentro de mim que agora qualquer coisinha lembra você.
+
+Então por favor..quando sentir saudade, não deixa seu coração pensar que foi esquecida. Porque você tá presente em mim até nas coisas mais simples do dia.
+
+E sinceramente?? Se eu pudesse, eu já teria corrido pra te abraçar faz tempo ksks.`,
+
+`Minha princesinhaaa..se você veio ler isso agora, então provavelmente não tá se sentindo muito bem né minha bb? :(
+
+Sério..eu odeio imaginar minha bb doentinha.
+Queria muito poder estar aí cuidando de você pessoalmente. Queria fazer tantooo carinhooo em você até dormir, ajeitar seu cobertor direitinho, perguntar de cinco em cinco minutos se você tá melhorandooo e ficar enchendo você de cuidado igual você merece.
+
+Porque quando a gente gosta de alguém de verdade, até imaginar essa pessoa mal já aperta o coração..
+
+Então por favor meu amorzinho..tenta descansar direitinho, tá?? Não fica tentando aguentar tudo issoo sozinha como se tivesse que ser forte o tempo inteiro, ou que não precisa dos seus remedinhos. Seu corpinho também precisa de cuidadooo, sua mente também precisa descansar.
+
+E eu sei que às vezes ficar doente deixa tudo mais sensível. O corpo fica cansado, a cabeça fica pesada, bate desânimo..e até as coisas pequenas parecem mais difíceis. Mas eu queria que você lembrasse que isso vai passarr.
+
+Enquanto isso, tenta se tratar com carinho tambémm tabom?? Bebe água diretinhoo, descansa bastantee, se enrola num cobertorzinho quentinho e tenta relaxar um pouquinho essa cabecinha linda.
+
+Minha bbzinha...eu queria poder estar aí agora só pra cuidar de você. Fazer cafuné até você dormir, beijar sua testa e ficar repetindo que vai ficar tudo bem. Porque sinceramente? Você merece ser cuidada com todo amor do mundoooo!!
+
+E mesmo nos dias em que você estiver toda bagunçadinha, cansada e sem energia..você vai continuar sendo a menina mais lindinha desse universo pra mim.
+Nunca esquece o quanto você é importantee. Sua saúde importa. Seu bem estar importa. Você importaaa.
+
+Então melhora logo, tá??
+Porque o mundo fica meio sem graça quando minha princesa não tá bem.`,
+
+`Meu amor, se você abriu essa página agora, então o seu dia provavelmente não foi muito gentil com você num é?
+
+Talvez alguma coisinha tenha dado errado. Talvez alguém tenha te magoadu.Talvez sua cabeça só tenha ficado cansada demais. Ou talvez tenha sido aqueles dias em que tudo parece pesado sem nem existir um motivo específico..
+
+Mas vem cá meu neném..deixa eu te lembrar de uma coisa importante agora:
+
+Um dia ruim não define você!
+Mesmo quando as coisas ficam difíceis, você continua sendo essa menina incrível, cheia de luz, cheia de sentimentos bonitoss e com um coraçãozinho que merece muito carinhooo.
+Eu sei que às vezes parece que tudo acumula de uma vez. A mente fica cansada, o peito fica apertado e a vontade é só sumir um pouquinho do mundo. E sinceramente? Nessas horas eu queria muito poder estar aí com vuceeee.
+
+Queria poder te levar pra algum lugar calminho, abraçar você bemmm fortiii e deixar você descansar de tudo que tá pesando aí dentro do seu coração.
+Porque a minha bb não merece carregar tanta coisa sozinha.
+
+Minha princesa por favor..tenta não se cobrar tanto. Você não precisa resolver tudo hojee. Não precisa ser forte o tempo inteiroo. Não precisa fingir que tá bem quando claramente seu coração só quer um poucooo de paz.
+
+Descansa um pouquinho sua cabeça tabom??
+E se hoje foi difícil, tudo bemm, faz parte. Tem dias que realmente machucam mais do que outros. Mas isso não significa que você é fraca. Significa só que você é humana..e humanos também cansam.
+Minha garotinha de 14 aninhos eu queria que você conseguisse se enxergar do jeito que eu enxergo. Porque mesmo nos seus dias mais bagunçados, você continua sendo uma das coisas mais especiais que já apareceram na minha vida.
+
+Então respira devagar agora..conta 1, 2 3..
+Tenta relaxar esses ombrinhos tensos.
+E lembra que amanhã é um novo dia. Um dia que talvez traga sorrisos novos, momentos leves e uma sensação melhor dentro do peito.
+Mas até lá..deixa eu ficar aqui com você através dessas palavras.
+
+Porque se depender de mim, você nunca vai enfrentar seus dias ruins completamente sozinhaa.`,
+
+`Minha bbzinha..se você tá lendo isso enquanto tenta segurar o choro ou enquanto as lágrimas ainda tão caindo, eu só queria poder estar aí agoraa..
+
+Sério.
+Queria poder te abraçar sem pressa, deixar você quietinha comigo e fazer carinho até essa dor diminuir um pouquinho. Porque imaginar você chorando aperta meu coração de um jeito que eu nem sei explicar direito amor..
+Às vezes a vida pesa demais né meu bem?
+Tem momentos em que a cabeça fica cheia, o coração fica cansado e parece que tudo machuca mais do que deveria. E eu sei que você tenta ser forte muitas vezes..mas minha flor, você não precisa aguentar tudo sozinha.
+
+Você também merece coloo.
+Merece alguém que fique do seu lado nos dias ruins, que escute você, que cuide do seu coraçãozinho com calma e carinhooo.
+Então por favor, não se sente mal por chorar. Não pensa que isso faz você ser fraca. Na verdade, eu acho que pessoas que sentem tudo intensamente acabam tendo os corações mais bonitoss.
+
+E o seu coração é um dos mais lindos que eu já conheciii.
+Minha princesinha eu queria poder arrancar toda tristeza aí de dentro e colocar só coisas leves no lugar dessa malditaa titieza. Queria conseguir fazer você esquecer qualquer dor só pra ver aquele seu sorrisinho aparecendo de novo.
+
+Porque seu sorriso..omodeusooooooo..
+Seu sorriso consegue deixar meu dia inteiro melhor sem nem tentar.
+Minha garotinha de 14 aninhuss, você é preciosa demais pra guardar tudo sozinha aí dentroo. Então chora o que precisar chorar amoreco, respira no seu tempo e tenta lembrar que momentos ruins não duram pra sempre.
+
+E principalmente..tenta lembrar que você é muito amada.
+Mesmo nos seus dias difíceis.
+Mesmo quando você acha que tá sensível demais.
+Mesmo quando acha que tá dando trabalho.
+
+Você continua sendo minha menininha favorita.
+Então vem cá..imagina eu segurando sua mãoo agora e dizendo baixinhoo que vai ficar tudo bemmm.
+Porque enquanto eu estiver aqui, você nunca vai precisar enfrentar sua tristeza completamente sozinha, tô aqui cm vucee.`,
+
+`Meu amor..às vezes eu paro pra pensar na gente e começo a imaginar um monte de coisinhas simples que, sinceramente..parecem perfeitas só porque teriam você nelas.
+
+Imagino nós dois conversando até tarde, rindo de coisas idiotas, implicando um com o outro por besteirinhaa e depois ficando de dengo como sempre. Imagino seus abraços demoradoss, sua cabeça apoiada no meu peito e aquela sensação calma de finalmente estar exatamente onde eu queria estarr..
+
+E sabe o mais bonito?
+É que quando eu penso no futuro..você aparece naturalmente nele.
+Minha princesinha..eu não penso em coisas enormes o tempo todo. Às vezes o que eu mais imagino são momentos simples. Tipo assistir alguma coisa juntinhos, sair pra qualquer lugar de mãos dadas, cuidar de você quando estiver cansadinha, ouvir sua voz depois de um dia ruim ou só ficar perto em silêncioo.
+
+Porque sua presença por si só, já consegue deixar tudo melhor..
+Minha bb..você entrou na minha vida de um jeito tão inesperado e conseguiu ocupar um espaço tão grande dentro de mim que agora é difícil imaginar meus dias sem você neles.
+E eu sei..o futuro dá medo às vezes. A gente pensa demais, cria inseguranças, começa a imaginar mil possibilidades diferentes. Mas uma coisa eu posso te prometer:
+
+O carinho que eu sinto por você é verdadeiro..
+Você não é só uma fase bonita pra mim. Você é alguém que eu quero continuar conhecendo cada vez mais. Quero continuar descobrindo suas maniass, ouvindo suas risadass, decorando seus jeitinhosss e criando memórias ao seu lado.
+Eu acho tão bonitinho imaginar nós dois contando histórias bobas no futuoro hihi..e lembrando de tudo que já vivemos juntos.
+
+Se depender de mimm, eu quero continuar sendo um dos motivos do seu sorriso por muitooo, muitooo tempo.
+Então quando pensar no nosso futuro..não pensa só nas incertezas tabom?
+Pensa também em todas as coisas bonitasss que ainda podemos viver juntos..
+Porque eu realmente espero que ainda existam muitos capítulos da nossa história esperando pela gente lá na frente.`,
+
+`Minha babee..se você estiver lendo isso agora porque a carência bateu forte aí dentro, então vem cá um pouquinhoo. Imagina eu te puxando pra perto, segurando sua mão devagar e deixando você encostadinha em mim enquanto eu faço carinho nessa sua cabecinha.
+Eu sei que tem momentos em que o coração fica mais sensível. Momentos em que tudo que você mais queria era um abraço apertadoo, um colo quentinhoo, alguém fazendo carinhooo em você e dizendo que vai ficar tudo bem. E sinceramente? Eu queria muito poder estar aí nesses momentos.
+
+Queria poder encher seu rostinho de beijinhos, fazer você rir de coisas bobas e cuidar direitinho da minha princesa. Porque você merece se sentir amada o tempo inteiro, não só às vezes. Merece atenção, cuidado, aconchego e alguém que faça você se sentir importante todos os dias.
+E meu amor..você é importante. Muito mais do que você pode imaginarr.
+
+Talvez às vezes a carência faça você pensar que tá sozinha, ou que ninguém entende esse vaziozinho chato que aparece do nada. Mas por favor, nunca esquece que existe alguém aqui que pensa em você com carinho verdadeiro. Alguém que sente saudade da sua voz, do seu jeitinho, das suas manias e até das suas birrinhas.
+Minha fofinhaa..você tem um coração tão lindo que dá vontade de proteger de tudo que possa machucar ele. E eu espero que mesmo longee como estou, minhas palavras consigam fazer você se sentir um pouquinho mais acolhida agora.
+
+Então quando a carência apertar, fecha os olhinhos por alguns segundos e imagina eu aí com você. Imagina eu te abraçando forteee, deixando você escondidinha no meu peitoo enquanto digo baixinho que você é muito amadaa.
+Porque é isso que você é meu amorrr.
+
+Muito amadaaa por mimmmm.`,
+
+`Meu amorzinhu, se você estiver lendo isso porque sente que ninguém consegue te entender agora, então eu queria primeiro te lembrar de uma coisa muito importanteee: o que você sente importa muito meu amor. Mesmo que ninguém ao redor consiga enxergar direito o que se passa aí dentro do seu coraçãozinhuu.
+
+Às vezes é muito cansativo tentar explicar sentimentos que nem a própria gente entende completamente. E pior ainda é quando parece que as pessoas não fazem esforço nenhum pra tentar compreender. Dá uma sensação ruim, como se você estivesse sozinha no meio de tudo num é?
+Mas pur favorr minha bb..não deixa isso fazer você acreditar que você é difícil demaiss, dramática demais ou complicada demais. Você não é um problema por sentir muitoo. Você só tem um coração sensívell, intensooo e cheio de emoções verdadeirass.
+
+E sinceramente? Eu acho isso lindo em vocêee minha neném.
+Porque hoje em dia existem tantas pessoas friass, vazias e sem sentimento..e você continua sendo essa menina cheia de coraçãooo. Essa menina que se importa, que sente, que guarda as coisas, que pensa demais e que me amaaa de verdadeee. E mesmo quando isso te machuca, ainda é uma das partes mais especiais do seu jeitinho.
+
+Minha princesaa..eu queria muito poder estar aí agora só pra te ouvir sem te interromper. Sem te julgarr. Sem dizer que é exageroo. Só ouvir você direitinho enquanto seguro sua mão e deixo você colocar tudo pra fora..
+Porque às vezess tudo que a gente precisa não é de soluçãoo.
+E eu espero que você nunca tenha medo de mostrar seus sentimentos pra mimm. Mesmo os confusoss, os bagunçadoss, os difíceiss..eu quero conhecer todos eles. Quero ser alguém que você possa procurar quando o mundo parecer pesado demais.
+
+Amorzinho meuu..você merece ser entendida com muito carinhoo. Merece alguém que tente compreender até aquilo que você não consegue explicar direito.
+Então se hoje ninguém conseguiu entender vocêe, deixa eu pelo menos te lembrar disso: eu nunca vou achar seus sentimentos bobos minha flor. Nunca vou achar você demaiss. Porque pra mim, até suas partes mais sensíveis merecem ser cuidadass.
+
+E independente do que esteja passando aí dentro agora..você não precisa enfrentar tudo sozinha tá bom??
+
+Eu continuaria escolhendo cuidar do seu coração mil vezes, cem mil vezess, um milhão de vezess, todas as vezes!`,
+
+`Meu amorrr..se você não consegue dormir agora, então fica aqui comigo mais um pouquinho antes de fechar esses olhinhos lindos.
+
+Eu sei que existem noites em que a cabeça não para. Noites em que os pensamentos ficam altos demais e o coração fica inquietinho, como se fosse impossível relaxar de verdade. Às vezes o corpo tá cansadooo..mas a mente continua acordada pensando em mil coisas ao mesmo tempo.
+
+E sinceramentee? Nessas horas eu queria muitooo poder estar aí com você. Queria deitar do seu lado, fazer carinho no seu cabelinho bem devagarzinho e ficar conversando baixinho até você pegar no sono. Queria deixar você confortável, quentinha e tranquila..como se nada de ruim pudesse alcançar minha bb.
+
+Porque você merece descanso meu amorrr. Merece noites leves, sonhos bonitos e aquela sensação gostosa de paz no coração. Merece dormir sentindo que é cuidada, protegida e muitoooo amada.
+
+Então tenta respirar devagar agora táaa? Relaxa os ombrinhos, descansa sua mente aos poucos e não tenta carregar o peso do mundo inteiro nessa madrugada. Nem tudo precisa ser resolvido hoje. Às vezes a gente só precisa parar um pouquinho e deixar o coração descansar também.
+
+Minha garotinha de 14 aninhos..eu queria que você pudesse se enxergar do jeitinho que eu enxergo você. Porque quando penso em você, eu penso em alguém delicadinha, preciosa e que merece todo carinho possível desse mundo.
+
+E mesmo longee..eu espero que minhas palavras consigam virar um abracinho quentinho pra você agora. Então imagina eu aí do seu ladinho segurando sua mão enquanto digo baixinho que tá tudo bem. Que você pode descansar tranquila. Que amanhã é outro dia. E que independente do que esteja passando na sua cabeça agora..você não tá sozinha.
+
+Porque eu continuo aquiii cuidando de você mesmo através dessas palavrinhas.`,
+
+`Minha princesaaa..se você estiver querendo se sentir protegida agora, então vem cá um pouquinho e imagina eu te abraçando bem fortinho.
+
+Daqueles abraços demorados sabe? Que fazem a gente esquecer o resto do mundo por alguns minutinhos. Eu queria poder deixar você escondidinha no meu peito enquanto faço carinho no seu cabelinho e digo baixinho que vai ficar tudo bem.
+
+Porque sinceramentee..uma das coisas que eu mais quero é ser alguém que te faça sentir segurança. Alguém que você possa procurar quando o mundo parecer pesado demais. Alguém que faça seu coração se sentir em paz.
+
+Eu sei que às vezes bate medo, insegurança, tristeza ou aquela sensação ruim de vulnerabilidade. E nessas horas tudo que a gente mais quer é um lugar seguro pra descansar a mente e o coração.
+
+E meu amorrr..eu queria muito ser esse lugar pra você.
+
+Queria que você sentisse que comigo você pode abaixar a guarda. Pode ser sensível, pode demonstrar seus sentimentos, pode desabar se precisar..porque eu nunca iria te julgar por isso. Minha bb não precisa fingir ser forte o tempo inteiro.
+
+Saiba neném..você merece cuidado, carinho e alguém que trate seu coraçãozinho com delicadeza. Merece alguém que segure sua mão nos dias difíceis e fique pertinho até tudo parecer mais leve.
+
+Então se você estiver se sentindo insegura agora..fecha os olhinhos por alguns segundos e imagina eu aí do seu lado. Imagina eu segurando sua mão, ajeitando seu cabelinho atrás da orelha e falando baixinho que você tá segura comigo.
+
+Porque independente do que aconteça..eu sempre vou querer proteger esse seu coração tão lindinhooo.`,
+
+`Meu amorrr..se o ciúmes apareceu agora, então vem cá e deixa eu te lembrar de uma coisa bem importantinha..você é especial demais pra mim.
+
+Sério mesmoo. Não existe ninguém nesse mundo com o seu jeitinho. Ninguém com essa mistura linda de fofura, sensibilidade, manias engraçadinhas e esse coração enorme que você tem. Você é única minha bb.
+
+Eu sei que às vezes o ciúmes vem do nada. A cabeça começa a pensar demais, o coração fica apertadinho e bate aquso em alguém especial..é você que vem na minha cabeça. Quando algo acontece e eu quero contar pra alguém..é em você que eu penso. E quando meu dia tá mais feliz..normalmente é porque você apareceu nele de algum jeitinho.
+
+Minha princesaaa..você ocupa um espacinho tão bonito dentro de mim que seria impossível simplesmente substituir. Seu sorriso, sua voz, suas mensagens, até suas birrinhas bobinhas conseguiram virar coisas importantes pra mim.
+ele medo chato de perder alguém importante. E sinceramentee..eu entendo isso.
+
+Mas por favorrr..não deixa esses pensamentos fazerem você duvidar do carinho que eu sinto por você.
+
+Porque quando eu pen
+Então quando o ciúmes apertar..lembra disso tá bom? Lembra que existe alguém aqui que olha pra você com carinho de verdade. Que sente saudade de você. Que gosta da sua companhia e que acha seu jeitinho uma das coisas mais adoráveis desse mundo.
+
+Amorecuu, você não precisa competir com ninguém pra ser especial. Porque no meu coração..você já é.
+
+E mesmo nos momentos em que a insegurança aparecer..eu ainda vou continuar escolhendo você, meu amorrr.`,
+
+`Minha princesaaa..se você veio pra esse capítulo agora, então provavelmente tá precisando de uns sorrizinhos bobos né? Então deixa eu tentar deixar sua cabecinha um pouquinho mais leveee.
+
+Primeiro de tudo..você precisa saber que eu acho muitoooo engraçadinho o jeito que você consegue ser fofinha até sem perceber. Às vezes eu imagino suas reações, suas carinhas, seu jeitinho falando certas coisas..e começo a sorrir sozinho igual um idiota apaixonadinho.
+
+E sinceramentee? A culpa é todinha sua.
+
+Porque você tem esse efeito em mim. Esse jeitinho que consegue transformar momentos normais em coisas especiais só por estar ali. Até quando você fala besteirinha ou faz birrinha eu acho adorávelee.
+
+Minha bb..eu aposto que você deve ficar lindinha até brava. Tipo daquelas bravinhas fofas que tentam parecer sérias mas continuam sendo a coisa mais bonitinha do mundo inteiro.
+
+E sabe outra coisa que eu amo? Imaginar você sorrindo enquanto lê essas palavras. Porque seu sorriso deve ser uma das coisinhas mais preciosas desse universo todinho.
+
+Então por favorrr..seu dever agora é tentar sorrir nem que seja só um pouquinho. Nem que seja aquele sorrisinho bobo de canto que aparece sem querer.
+
+Imagina eu fazendo gracinha só pra arrancar uma risadinha sua. Imagina eu enchendo você de beijinhos irritantes até você começar a rir e mandar eu parar enquanto continua sorrindo.
+
+Porque eu faria isso fácil fácil só pra ver minha princesaaa feliz.
+
+E caso ninguém tenha te lembrado disso hoje..você deixa tudo mais bonito quando sorri. De verdade mesmoo.
+
+Seu sorriso tem um negocinho especial que consegue aquecer o coração das pessoas..principalmente o meu.`,
+
+`Meu amorrr..se você estiver estressadinha agora, então vem cá e tenta respirar um pouquinho comigo táaa? Eu sei que às vezes tudo começa a ficar pesado demais. As coisas acumulam, a cabeça fica cheia, qualquer coisinha irrita e parece que o coração fica cansadinho de tudo.
+
+E sinceramentee..eu queria muito poder estar aí agora só pra cuidar um pouquinho de você.
+
+Queria puxar você pra perto, fazer carinho no seu cabelinho e falar pra minha bb esquecer o resto do mundo por alguns minutinhos. Porque você não precisa resolver tudo de uma vez. Não precisa carregar tanta coisa sozinha desse jeito.
+
+Às vezes a gente tenta ser forte o tempo inteiro e acaba esquecendo que também merece descanso. Merece parar um pouco. Merece respirar sem sentir aquele peso enorme nas costas.
+
+Então por favorrr..não se cobra tanto meu amor.
+
+Você já faz muitaaa coisa. Já aguenta muitaaa coisa. E mesmo quando você acha que não tá conseguindo..você continua tentando. Isso já mostra o quão forte você é.
+
+Mas eu também quero que você lembre que não precisa ser forte toda hora. Tem dias em que tudo bem ficar cansadinha. Tudo bem querer sumir um pouco, descansar a mente e só receber carinho.
+
+Minha princesaaa..eu nunca vou te achar “demais” por causa dos seus momentos difíceis. Nunca vou olhar pra você com menos carinho porque você tá irritada, cansada ou estressada. Na verdadee..nessas horas eu só sinto ainda mais vontade de cuidar de você.
+
+Então tenta relaxar um pouquinho tá bomm? Vai devagar com esse coraçãozinho. E imagina eu aí do seu lado agora enchendo seu rostinho de beijinhos até você esquecer pelo menos um pouquinho desse estresse todo.
+
+Porque ver minha bb bem..sempre vai ser uma das minhas partes favoritas.`,
+
+`Minha bb..se algum dia eu te magoar, eu quero que você lembre antes de qualquer coisa que jamais seria minha intenção machucar esse seu coraçãozinho tão delicadinho.
+
+Sério mesmoo..a última coisa que eu iria querer nesse mundo é fazer minha princesaaa triste. Porque você virou alguém importante demais pra mim. Alguém que eu quero ver sorrindo, feliz e se sentindo amada.
+
+Mas eu também sei que ninguém é perfeito né?..às vezes a gente fala algo sem pensar direito, age de um jeito errado ou acaba ferindo alguém mesmo sem querer. E sinceramentee..só de imaginar eu sendo motivo de tristeza pra você já me dá um aperto enorme no coração.
+
+Porque você merece carinhooo. Merece cuidado. Merece alguém que trate seus sentimentos com delicadeza.
+
+Então se algum dia eu errar com você..por favor tenta lembrar de todo carinho verdadeiro que existe dentro de mim quando se trata da minha bb. Lembra que mesmo quando eu vacilar..eu ainda vou continuar querendo cuidar de você e melhorar por você.
+
+Eu nunca quero ser alguém que faça você se sentir insuficiente, esquecida ou sem valor. Pelo contráriooo..eu quero ser alguém que faça você se sentir especial todos os dias.
+
+Minha princesaaa..eu me importo de verdade com seus sentimentos. Me importo com suas lágrimas, com suas inseguranças, com as coisas que machucam você por dentro. E eu espero conseguir aprender cada vez mais o jeitinho certo de cuidar do seu coração.
+
+Então mesmo nos momentos difíceis..não esquece que você continua sendo muito importante pra mim tá bomm?
+
+Porque meu carinho por você nunca vai deixar de existir só por causa de um erro.
+
+E sinceramentee?..eu sempre vou preferir mil vezes consertar as coisas, conversar e continuar cuidando da minha bb do que deixar você triste.`,
+
+`Meu amorrr..se você estiver duvidando da sua beleza agora, então para um pouquinho e deixa eu te lembrar de uma coisa muito importantinha..você é lindaaa.
+
+E não tô falando isso só pra agradar você nãooo. Eu realmente acho isso. Acho lindo o seu jeitinho, suas expressões, seu sorriso, sua voz, suas manias e até essas inseguranças bobinhas que fazem você não perceber o quanto é especial.
+
+Às vezes eu tenho vontade de colocar você na frente de um espelho e obrigar minha bb a se enxergar do jeito que eu enxergo. Porque sinceramentee?..você provavelmente perceberia o quanto consegue ser encantadora sem nem tentar.
+
+Tem pessoas que são bonitas só por fora. Mas você tem aquele tipo de beleza que aparece no jeitinho de falar, na forma de sentir as coisas, na delicadeza do coração e até nas pequenas coisinhas que você faz sem perceber.
+
+Minha princesaaa..você tem um brilho muito seu.
+
+E eu sei que às vezes a insegurança bate forte. A gente começa a reparar em defeitos, se comparar com outras pessoas e esquecer completamente das qualidades lindas que existem dentro da gente. Mas por favorrr..não deixa esses pensamentos maldosos fazerem você acreditar que não é bonita o suficiente.
+
+Porque você é.
+Muitoooo.
+
+Você é o tipo de menina que provavelmente fica ainda mais linda sorrindo sem perceber. O tipo que deve ficar fofinha arrumando o cabelo. O tipo que consegue deixar alguém completamente bobinho só com um olhar ou um sorriso.
+
+E sinceramentee?..eu acho isso a coisa mais adorável do mundo.
+
+Então da próxima vez que você olhar pra si mesma e começar a duvidar da sua beleza..tenta lembrar que existe alguém aqui que olha pra você com os olhinhos cheios de carinho. Alguém que acha sua existência lindinha por completo.
+
+Porque minha bb não precisa ser perfeita pra ser maravilhosa.
+
+Ela já é.`,
+
+`Minha princesaaa..se você estiver com frio agora, então imagina eu puxando você pra pertinho e envolvendo minha bb num abraço bem apertadinhooo.
+
+Daqueles abraços quentinhos que fazem a gente esquecer até do frio sabe?..eu provavelmente ia ficar fazendo carinho nas suas mãos geladinhas enquanto reclamo brincando que você roubou todo calor do meu corpo.
+
+E sinceramentee?..eu acharia isso a coisa mais fofinha do mundo.
+
+Queria poder cuidar de você nesses momentos simples também. Colocar um cobertorzinho em cima da minha bb, ajeitar você direitinho e ficar pertinho enquanto você tenta se aquecer. Acho que eu passaria horas tranquilo só abraçadinho com você sem nem perceber o tempo passar.
+
+Porque sua companhia parece aquele tipo de coisa confortável sabe?..tipo casa, coberta quentinha em dia frio e musiquinha calma de madrugada.
+
+Minha lindinhaaa..você merece se sentir aconchegada, protegida e cuidada. Merece aqueles abraços demorados que fazem o coração desacelerar aos poucos.
+
+E eu imagino que você deva ficar absurdamente adorável com friooo. Provavelmente toda encolhidinha tentando se aquecer enquanto fica com as mãozinhas geladas e o narizinho frio.
+
+Aí pronto né?..agora eu tô imaginando isso e ficando completamente bobinho.
+
+Então enquanto eu não posso estar aí aquecendo minha princesaaa de verdade..deixa essas palavras virarem um abracinho quentinho pra você.
+
+E quando o frio apertar..imagina eu segurando você pertinho de mim enquanto digo baixinho que minha bb é uma das coisinhas mais preciosas desse mundo todinho.`
+
+  ];
+
+  const chapterGrid =
+  document.getElementById("chapterGrid");
+
+  const paperContent =
+  document.getElementById("paperContent");
+
+  chapters.forEach((chapter,index)=>{
+
+    chapterGrid.innerHTML += `
+
+      <div class="chapter-card"
+      onclick="openChapter('${chapter}',${index+1})">
+
+        <div class="chapter-number">
+
+          ${index+1}
+
+        </div>
+
+        <div class="chapter-info">
+
+          <h3>${chapter}</h3>
+
+          <p>
+            Clique para abrir...
+          </p>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  function openBook(){
+
+    document
+    .getElementById("home")
+    .style.display = "none";
+
+    document
+    .getElementById("chaptersScreen")
+    .classList.add("show");
+
+  }
+
+  function openChapter(title,number){
+
+    document
+    .getElementById("chaptersScreen")
+    .style.display = "none";
+
+    document
+    .getElementById("chapterScreen")
+    .classList.add("show");
+
+    const chapterText =
+    chapterTexts[number - 1];
+
+    paperContent.innerHTML = `
+
+      <div class="page-animation">
+
+        <div class="chapter-center">
+
+          <span class="chapter-tag">
+            capítulo ${number}
+          </span>
+
+          <h1>${title}</h1>
+
+          <div class="divider"></div>
+
+        </div>
+
+        <!-- IMAGEM -->
+
+           <div class="image-space">
+
+              <img
+               src="N+J.png"
+               alt="N + J"
+               class="chapter-image"
+              >
+
+           </div>
+
+        <!-- TEXTO -->
+
+        <div class="chapter-writing">
+
+          <p class="start-text">
+            ${chapterText}
+          </p>
+
+          <div class="writing-lines">
+
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+  function backChapters(){
+
+    document
+    .getElementById("chapterScreen")
+    .classList.remove("show");
+
+    document
+    .getElementById("chaptersScreen")
+    .style.display = "flex";
+
+  }
+
+</script>
+
+</body>
+</html>
